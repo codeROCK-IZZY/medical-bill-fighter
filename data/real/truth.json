@@ -1,0 +1,200 @@
+{
+  "about": "Hand transcription of the public sample documents listed in manifest.json, typed from the page images on 2026-12-22 before any parser code existed. Every total was re-added by hand and the arithmetic notes say what was checked. 'charges' lists every row that puts a charge amount on the bill (dates are the service date that applies to the row, inherited from the visit when the row itself has none). 'flags' are the problems a careful reader should raise from the document alone; the list is exact, so anything else the tool raises counts as a false alarm.",
+  "flag_codes": {
+    "ask_itemized": "Only a summary: no line-by-line charges. Ask for an itemized bill.",
+    "total_mismatch": "Lines do not add up to a total printed on the bill.",
+    "balance_math": "Charges minus payments and adjustments does not equal the balance printed.",
+    "possible_duplicate": "The same service, date and amount appear more than once.",
+    "unapplied_payment": "A payment is shown as received but not applied, and the amount due does not subtract it.",
+    "insurance_pending": "Part of the bill is still being processed by insurance.",
+    "eob": "This is an Explanation of Benefits, not a bill."
+  },
+  "documents": [
+    {
+      "id": "cms-eob", "kind": "eob", "you_owe": 35.00,
+      "eob_lines": [
+        {"date": "2022-03-20", "billed": 31.60, "allowed": 2.15, "paid": 2.15, "you_owe": 0.00},
+        {"date": "2022-03-20", "billed": 375.00, "allowed": 118.12, "paid": 83.12, "you_owe": 35.00}
+      ],
+      "flags": ["eob"],
+      "notes": "31.60 + 375.00 = 406.60; 2.15 + 83.12 = 85.27; 35.00 copay."
+    },
+    {
+      "id": "md-eob", "kind": "eob", "you_owe": 35.00,
+      "eob_lines": [
+        {"date": null, "billed": 31.60, "allowed": 2.15, "paid": 2.15, "you_owe": 0.00},
+        {"date": null, "billed": 375.00, "allowed": 118.12, "paid": 83.12, "you_owe": 35.00}
+      ],
+      "flags": ["eob"],
+      "notes": "Same amounts as the CMS sample; dates differ (2014) and were not transcribed."
+    },
+    {
+      "id": "va-itemizing", "kind": "statement", "amount_due": 151.00,
+      "charges": [
+        {"date": "2011-07-01", "desc": "Initial Hospital Care-High Comp", "amount": 525.00},
+        {"date": "2011-07-01", "desc": "Doppler Echo Exam, Heart", "amount": 72.00},
+        {"date": "2011-07-01", "desc": "Transthoracic Echocardiography", "amount": 247.00},
+        {"date": "2011-07-01", "desc": "Anesthesiology, Surgery of Femur", "amount": 2070.00},
+        {"date": "2011-07-01", "desc": "X-Ray Exam of Thigh", "amount": 37.00}
+      ],
+      "flags": [],
+      "notes": "525+72+247+2070+37 = 2951.00; insurance 2000 + 800 = 2800; 2951 - 2800 = 151.00. Payments are printed as positive numbers with no sign."
+    },
+    {
+      "id": "ohsu-bill", "kind": "statement", "amount_due": 1351.77,
+      "charges": [
+        {"date": "2017-12-26", "desc": "Radiographic endoscopic exam", "amount": 1104.00},
+        {"date": "2017-12-26", "desc": "Endoscopic catheterization of biliary duct", "amount": 87.00},
+        {"date": "2017-12-26", "desc": "Endoscopic exam", "amount": 1142.00},
+        {"date": "2018-01-04", "desc": "Laboratory - chemistry", "amount": 239.00},
+        {"date": "2018-01-04", "desc": "Laboratory - bacteriology and microbiology", "amount": 103.00},
+        {"date": "2018-01-12", "desc": "Laboratory - bacteriology and microbiology", "amount": 289.00},
+        {"date": "2018-01-29", "desc": "Pharmacy - general", "amount": 18.39},
+        {"date": "2018-01-29", "desc": "Laboratory - general", "amount": 60.00},
+        {"date": "2018-01-29", "desc": "Laboratory - chemistry", "amount": 538.00},
+        {"date": "2018-01-29", "desc": "Laboratory - immunology", "amount": 123.00},
+        {"date": "2018-01-29", "desc": "Laboratory - hematology", "amount": 448.00},
+        {"date": "2018-01-29", "desc": "Emergency room - general", "amount": 1943.00},
+        {"date": "2018-01-29", "desc": "Drugs requiring specific identification - drugs requiring detailed coding", "amount": 308.03},
+        {"date": "2018-01-29", "desc": "Drugs requiring specific identification - self administrable drugs", "amount": 72.99},
+        {"date": "2018-01-29", "desc": "Observation room", "amount": 2256.00},
+        {"date": "2018-01-29", "desc": "Emergency dept visit, level 5", "amount": 417.00}
+      ],
+      "flags": [],
+      "notes": "Page 2 is a tilted photo of the statement. Visit totals 2333.00 / 342.00 / 289.00 / 5767.41 / 417.00; balances 249.42 + 124.16 + 147.20 + 758.23 + 72.76 = 1351.77. Visit 4 runs 01/29/18 to 01/30/18; the first day is used."
+    },
+    {
+      "id": "trinity", "kind": "statement", "amount_due": 265.00,
+      "charges": [
+        {"date": "2014-07-18", "desc": "Surg path lev 4", "amount": 260.00},
+        {"date": "2015-02-02", "desc": "Physiologic study", "amount": 265.00},
+        {"date": "2015-04-13", "desc": "Screen dig mammo bil", "amount": 202.00},
+        {"date": "2015-04-13", "desc": "Screen CAD prof read", "amount": 33.00}
+      ],
+      "flags": [],
+      "notes": "260 - 184.90 - 59.84 - 15.26 = 0; 202 - 167.94 - 34.06 = 0; 33 - 30 - 3 = 0; only 265.00 is due. A large SAMPLE watermark crosses the table."
+    },
+    {
+      "id": "cc-sample", "kind": "statement", "amount_due": 590.00,
+      "charges": [
+        {"date": "2010-02-01", "desc": "Therapy", "amount": 300.00},
+        {"date": "2010-04-10", "desc": "Las Vegas Neuro Institute EEG", "amount": 250.00},
+        {"date": "2010-04-10", "desc": "Reno Neuro Institute EEG", "amount": 250.00},
+        {"date": "2010-01-17", "desc": "Elko Neuro Institute EEG", "amount": 300.00},
+        {"date": "2010-04-10", "desc": "Internal Medicine Physician Exam", "amount": 200.00},
+        {"date": "2010-01-17", "desc": "Beachwood OB/Gyn Echo Exam of Pelvis", "amount": 135.00},
+        {"date": "2010-04-11", "desc": "Laboratory", "amount": 675.00},
+        {"date": "2010-04-11", "desc": "Pharmacy", "amount": 59.49},
+        {"date": "2010-04-10", "desc": "Internal Medicine Physician Exam", "amount": 200.00},
+        {"date": "2010-01-17", "desc": "Beachwood OB/Gyn Echo Exam of Pelvis", "amount": 135.00},
+        {"date": "2010-04-11", "desc": "Pharmacy", "amount": 675.00},
+        {"date": "2010-04-11", "desc": "Hospital Services", "amount": 55.00},
+        {"date": "2010-04-15", "desc": "Radiology", "amount": 581.00},
+        {"date": "2009-12-09", "desc": "Total Charges", "amount": 750.00}
+      ],
+      "flags": ["possible_duplicate"],
+      "notes": "Pages 3 and 4 both list the 4/10/10 physician exam ($200, same reference number) and the 1/17/10 echo exam; the grand totals count both copies: new charges 2034.49 + 1511.00 = 3545.49, last balance 95 + 95 + 750 = 940, owed 300 + 90 + 90 + 110 = 590. Two $250 EEGs on 4/10/10 at different institutes are also worth asking about. Echo exam rows carry 135.00 in Total Charges, not New Charges."
+    },
+    {
+      "id": "brown", "kind": "statement", "amount_due": 267.70,
+      "charges": [
+        {"date": "2025-09-01", "desc": "Ekg/Ecg", "amount": 191.09},
+        {"date": "2025-09-01", "desc": "Emergency Room", "amount": 1751.85},
+        {"date": "2025-09-01", "desc": "Laboratory", "amount": 628.84},
+        {"date": "2025-09-01", "desc": "Peripheral Vascular Lab", "amount": 662.13},
+        {"date": "2025-09-01", "desc": "Radiology - Diagnostic", "amount": 235.73},
+        {"date": "2025-09-24", "desc": "Physical Therapy Evaluation Low Complex 20 Mins", "amount": 277.00},
+        {"date": "2025-08-27", "desc": "Office/Outpatient Established Mod Mdm 30 Min", "amount": 260.00}
+      ],
+      "flags": ["total_mismatch", "unapplied_payment"],
+      "notes": "Visits: 3469.64 - 3245.69 = 223.95; 277.00 - 257.72 = 19.28; 260.00 - 235.53 = 24.47. The closing Totals row prints charges 537.00 and payments -493.25, which leave out the 3469.64 hospital visit (the three visits add to 4006.64 and -3739.94), while its balance 267.70 includes it. 'Payments received not yet applied -24.47' is printed after Balance Due 267.70, and the amount due at the top is still 267.70."
+    },
+    {
+      "id": "ucsf", "kind": "statement", "amount_due": 254.79,
+      "charges": [
+        {"date": "2024-08-16", "desc": "Laboratory", "amount": 1760.00},
+        {"date": "2024-08-16", "desc": "Clinic", "amount": 234.00},
+        {"date": "2024-08-16", "desc": "Office/Outpatient Est Low Mdm or 20 Min", "amount": 393.00}
+      ],
+      "flags": [],
+      "notes": "1760 + 234 = 1994; 725.14 + 234.00 + 853.58 = 1812.72; 1994 - 1812.72 = 181.28. 393 - (294.04 + 25.45) = 73.51. 181.28 + 73.51 = 254.79. Payments and adjustments are printed as positive numbers in the Pmts/Adjs column."
+    },
+    {
+      "id": "scripps", "kind": "statement", "amount_due": 25.00,
+      "charges": [],
+      "flags": ["ask_itemized"],
+      "notes": "Account summary only: total charges 231.00, insurance payments 206.00, amount due 25.00 (231 - 206 = 25)."
+    },
+    {
+      "id": "medstar", "kind": "statement", "amount_due": 257.45,
+      "charges": [
+        {"date": "2025-03-07", "desc": "PT Elec Stim Unattended", "amount": 57.00},
+        {"date": "2025-03-07", "desc": "PT Manual Ther Ea 15 Min", "amount": 74.00},
+        {"date": "2025-03-07", "desc": "PT Neuro Re-Ed Bal 15Min", "amount": 90.00},
+        {"date": "2025-03-07", "desc": "PT Ther Act Ea 15 Min", "amount": 102.00},
+        {"date": "2025-03-07", "desc": "PT Ther Ex Ea 15 Min", "amount": 80.00},
+        {"date": "2025-07-28", "desc": "MHPT Hosp Account # 81937567-6", "amount": 375.00},
+        {"date": "2025-07-28", "desc": "MHPT Hosp Account # 81937567-7", "amount": 375.00},
+        {"date": "2025-07-28", "desc": "MHPT Hosp Account # 81937567-8", "amount": 419.00},
+        {"date": "2025-07-28", "desc": "MHPT Hosp Account # 81937567-9", "amount": 329.00}
+      ],
+      "flags": [],
+      "notes": "57+74+90+102+80 = 403.00; 80 + 115.71 + 0 + 57 = 252.71; 403 - 252.71 = 150.29. Payment plan balances 95.54 + 173.43 + 203.84 + 170.11 = 642.92. Amount due 257.45 = 150.29 + the 107.16 monthly installment. The four plan rows are whole accounts, listed here because they sit in the Charges column."
+    },
+    {
+      "id": "emory", "kind": "statement", "amount_due": 500.00,
+      "charges": [
+        {"date": "2017-08-10", "desc": "Pharmacy General", "amount": 100.00},
+        {"date": "2017-08-10", "desc": "IV Infusion Hydration Add", "amount": 200.00},
+        {"date": "2017-08-10", "desc": "Laboratory Chemistry", "amount": 200.00}
+      ],
+      "flags": [],
+      "notes": "100 + 200 + 200 = 500 = hospital balance = amount due. The statement is printed small inside a brochure page."
+    },
+    {
+      "id": "cc-new", "kind": "statement", "amount_due": 249.64,
+      "charges": [
+        {"date": "2022-03-09", "desc": "Radiologic exam knee complete", "amount": 73.00},
+        {"date": "2021-09-01", "desc": "Pharmacy", "amount": 19.55},
+        {"date": "2021-09-01", "desc": "Laboratory - Pathology", "amount": 1096.00},
+        {"date": "2021-09-01", "desc": "Anesthesia", "amount": 1567.00},
+        {"date": "2021-09-01", "desc": "Recovery Room", "amount": 452.00},
+        {"date": "2021-09-01", "desc": "Gastro-Intestinal Services", "amount": 4659.00},
+        {"date": "2021-11-22", "desc": "Office/outpatient established", "amount": 103.00}
+      ],
+      "flags": [],
+      "notes": "73.00 - 24.76 = 48.24. 7793.55 - 153.98 - 5441.05 - 800.00 = 1398.52; 103.00 - 45.00 - 46.75 = 11.25; plan total 1409.77. Minimum due 249.64 = 201.40 monthly plan payment + 48.24. Total patient balance 1458.01 = 1409.77 + 48.24."
+    },
+    {
+      "id": "cc-general", "kind": "statement", "amount_due": 325.00,
+      "charges": [
+        {"date": "2025-10-22", "desc": "Anesthesia", "amount": 1910.00},
+        {"date": "2025-10-22", "desc": "Laboratory", "amount": 239.00},
+        {"date": "2025-10-22", "desc": "Laboratory - Pathology", "amount": 1619.00},
+        {"date": "2025-10-22", "desc": "Medical Supplies", "amount": 71.10},
+        {"date": "2025-10-22", "desc": "Operating Room Services", "amount": 11068.00},
+        {"date": "2025-10-22", "desc": "Pharmacy", "amount": 212.70},
+        {"date": "2025-10-22", "desc": "Recovery Room", "amount": 2562.00}
+      ],
+      "flags": ["insurance_pending"],
+      "notes": "Lines add to 17681.80; insurance -17328.80 and pending -28.00 give -17356.80; 17681.80 - 17356.80 = 325.00. Service dates 10/22/2025 to 10/23/2025."
+    },
+    {
+      "id": "uiowa", "kind": "statement", "amount_due": 810.01,
+      "charges": [
+        {"date": "2015-12-07", "desc": "Visit to Emergency Department", "amount": 6116.86},
+        {"date": "2015-12-07", "desc": "Visit to Emergency Department", "amount": 493.00},
+        {"date": "2015-12-21", "desc": "Laboratory pathological - general classification", "amount": 1096.00},
+        {"date": "2015-12-21", "desc": "Procedural services", "amount": 3186.00},
+        {"date": "2015-12-28", "desc": "Radiology - diagnostic - general classification", "amount": 344.00},
+        {"date": "2015-12-28", "desc": "Clinic - general classification", "amount": 182.00},
+        {"date": "2015-12-21", "desc": "Cyto/molecular report", "amount": 255.00},
+        {"date": "2015-12-21", "desc": "Cytopath, cell enhance tech", "amount": 214.00},
+        {"date": "2015-12-21", "desc": "Cystourethroscopy", "amount": 847.00},
+        {"date": "2015-12-28", "desc": "Office/outpt visit, est, levl III", "amount": 164.00}
+      ],
+      "flags": [],
+      "notes": "Image-only PDF (no text layer). Payment plan: 6116.86 - 5882.72 = 234.14; 493 - 393 = 100; current plan amount due 50.00. 1096 + 3186 - 1000 - 2629.71 = 652.29; 344 + 182 - 182 - 100 - 226.28 = 17.72; 255 + 214 + 847 - 600 - 175 - 215 - 166 = 160.00; 164 - 120 - 14 = 30.00. 50 + 652.29 + 17.72 + 160 + 30 = 910.01, less the 100.00 payment received but not yet posted = 810.01, so that payment is already taken off. Credits are printed as positive numbers."
+    }
+  ]
+}
