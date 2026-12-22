@@ -1,0 +1,130 @@
+{
+ "cases": 12,
+ "correct": 12,
+ "results": [
+  {
+   "id": "S1-zoe",
+   "expect": [
+    "nsa_emergency"
+   ],
+   "got": [
+    "nsa_emergency"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S2-carlos",
+   "expect": [
+    "nsa_emergency",
+    "waiver_invalid"
+   ],
+   "got": [
+    "nsa_emergency",
+    "waiver_invalid"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S3-sebastian",
+   "expect": [
+    "nsa_emergency"
+   ],
+   "got": [
+    "nsa_emergency"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S4a-wanda",
+   "expect": [
+    "nsa_nonemergency"
+   ],
+   "got": [
+    "nsa_nonemergency"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S4b-wanda",
+   "expect": [
+    "nsa_nonemergency",
+    "waiver_invalid"
+   ],
+   "got": [
+    "nsa_nonemergency",
+    "waiver_invalid"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S5a-joshua",
+   "expect": [
+    "nsa_air_ambulance"
+   ],
+   "got": [
+    "nsa_air_ambulance"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S5b-joshua",
+   "expect": [
+    "nsa_not_applicable"
+   ],
+   "got": [
+    "nsa_not_applicable"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S6-tim",
+   "expect": [
+    "nsa_emergency"
+   ],
+   "got": [
+    "nsa_emergency"
+   ],
+   "ok": true
+  },
+  {
+   "id": "S7-keisha",
+   "expect": [
+    "nsa_nonemergency"
+   ],
+   "got": [
+    "nsa_nonemergency"
+   ],
+   "ok": true
+  },
+  {
+   "id": "GFE-tonya",
+   "expect": [
+    "ppdr_eligible"
+   ],
+   "got": [
+    "ppdr_eligible"
+   ],
+   "ok": true
+  },
+  {
+   "id": "DT-medicare",
+   "expect": [
+    "nsa_not_applicable_public"
+   ],
+   "got": [
+    "nsa_not_applicable_public"
+   ],
+   "ok": true
+  },
+  {
+   "id": "KP-ground",
+   "expect": [
+    "ground_ambulance_not_covered"
+   ],
+   "got": [
+    "ground_ambulance_not_covered"
+   ],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "split": "dev",
+ "path": "ocr",
+ "seconds": 0.4,
+ "overall": {
+  "statements": 60,
+  "amount_due_correct": 1.0,
+  "line_recall": 1.0,
+  "line_precision": 1.0,
+  "amount_recall": 1.0,
+  "problems_caught": {
+   "balance_math": "4/4",
+   "date_outside_stay": "4/4",
+   "duplicate": "8/8",
+   "insurance_pending": "4/4",
+   "summary_only": "4/4",
+   "total_mismatch": "8/8",
+   "unapplied_payment": "4/4"
+  },
+  "problems_caught_total": "36/36",
+  "clean_with_false_alarm": "0/24",
+  "false_alarms_all_statements": 0
+ },
+ "by_layout": {
+  "A": {
+   "statements": 15,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "1/1",
+    "date_outside_stay": "1/1",
+    "duplicate": "2/2",
+    "insurance_pending": "1/1",
+    "summary_only": "1/1",
+    "total_mismatch": "2/2",
+    "unapplied_payment": "1/1"
+   },
+   "problems_caught_total": "9/9",
+   "clean_with_false_alarm": "0/6",
+   "false_alarms_all_statements": 0
+  },
+  "B": {
+   "statements": 15,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "1/1",
+    "date_outside_stay": "1/1",
+    "duplicate": "2/2",
+    "insurance_pending": "1/1",
+    "summary_only": "1/1",
+    "total_mismatch": "2/2",
+    "unapplied_payment": "1/1"
+   },
+   "problems_caught_total": "9/9",
+   "clean_with_false_alarm": "0/6",
+   "false_alarms_all_statements": 0
+  },
+  "C": {
+   "statements": 15,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "1/1",
+    "date_outside_stay": "1/1",
+    "duplicate": "2/2",
+    "insurance_pending": "1/1",
+    "summary_only": "1/1",
+    "total_mismatch": "2/2",
+    "unapplied_payment": "1/1"
+   },
+   "problems_caught_total": "9/9",
+   "clean_with_false_alarm": "0/6",
+   "false_alarms_all_statements": 0
+  },
+  "D": {
+   "statements": 15,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "1/1",
+    "date_outside_stay": "1/1",
+    "duplicate": "2/2",
+    "insurance_pending": "1/1",
+    "summary_only": "1/1",
+    "total_mismatch": "2/2",
+    "unapplied_payment": "1/1"
+   },
+   "problems_caught_total": "9/9",
+   "clean_with_false_alarm": "0/6",
+   "false_alarms_all_statements": 0
+  }
+ },
+ "misses": []
+}

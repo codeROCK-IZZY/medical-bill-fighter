@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itemize: check a medical bill before you pay it</title>
+<meta name="description" content="Upload a hospital or doctor's bill. Itemize re-adds every line, flags duplicates and math errors, explains your federal billing rights and writes the letters. Free, and your bill is never stored.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Itemize</p>
+  <div class="intro">
+    <h1>Check a medical bill before you pay it.</h1>
+    <p class="lede">Upload the bill. Itemize reads every line, adds it all up again, marks what looks wrong, tells you which billing protections apply, and writes the letters to send.</p>
+  </div>
+  <figure class="specimen" aria-label="Example of a checked bill">
+    <div class="ledger">
+      <div class="lrow"><span>04/10/26</span><span>Laboratory - chemistry</span><span class="amt">$351.00</span></div>
+      <div class="lrow flagged"><span>04/10/26</span><span>CT scan - head</span><span class="amt">$2,840.00</span></div>
+      <div class="lrow flagged"><span>04/10/26</span><span>CT scan - head</span><span class="amt">$2,840.00</span></div>
+      <div class="lrow"><span>04/10/26</span><span>Emergency room</span><span class="amt">$1,912.50</span></div>
+    </div>
+    <figcaption class="margin-note">Listed twice. Ask whether you had two scans.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <form id="form" class="steps" novalidate>
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span class="n">1</span>Add your bill</h2>
+      <div class="inputs">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="application/pdf,image/jpeg,image/png,image/webp">
+          <span class="drop-main">Upload a PDF or a photo</span>
+          <span class="drop-sub" id="file-name">Photos: flat, in good light, whole page in view</span>
+        </label>
+        <details class="paste">
+          <summary>Or paste the text of the bill</summary>
+          <textarea id="text" rows="8" placeholder="Copy the lines from your patient portal or the PDF and paste them here"></textarea>
+        </details>
+      </div>
+      <div class="samples">
+        <p>No bill handy? Try a sample (made up for this demo):</p>
+        <div class="sample-row" id="samples"></div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2"><span class="n">2</span>A few questions <span class="opt">optional, but they unlock more checks</span></h2>
+
+      <div class="qgrid">
+        <label>Your insurance
+          <select name="coverage">
+            <option value="">Choose</option>
+            <option value="private">Through a job, the Marketplace or bought myself</option>
+            <option value="public">Medicare, Medicaid, CHIP, TRICARE or VA</option>
+            <option value="none">No insurance</option>
+            <option value="self_pay">I have insurance but paid myself</option>
+          </select>
+        </label>
+        <label>Was it an emergency?
+          <select name="care">
+            <option value="">Choose</option>
+            <option value="emergency">Yes, emergency care</option>
+            <option value="planned">No, planned care</option>
+          </select>
+        </label>
+        <label>Where was the care?
+          <select name="setting">
+            <option value="">Choose</option>
+            <option value="hospital">Hospital or its emergency room</option>
+            <option value="hospital_outpatient">Hospital outpatient department</option>
+            <option value="asc">Surgery center</option>
+            <option value="freestanding_er">Freestanding emergency room</option>
+            <option value="urgent_care">Urgent care</option>
+            <option value="office_or_clinic">Doctor's office or clinic</option>
+            <option value="air_ambulance">Air ambulance</option>
+            <option value="ground_ambulance">Ground ambulance</option>
+          </select>
+        </label>
+        <label>Was the hospital or center in your network?
+          <select name="facility_in_network">
+            <option value="unknown">Not sure</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label>Was the doctor or company billing you in network?
+          <select name="provider_in_network">
+            <option value="unknown">Not sure</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label>What kind of doctor sent this bill?
+          <select name="provider_role">
+            <option value="unknown">Not sure</option>
+            <option value="anesthesia">Anesthesia</option>
+            <option value="radiology">Radiology (scans, X-rays)</option>
+            <option value="pathology">Pathology or lab</option>
+            <option value="emergency_medicine">Emergency doctor</option>
+            <option value="assistant_surgeon">Assistant surgeon</option>
+            <option value="neonatology">Newborn care (neonatology)</option>
+            <option value="hospitalist">Hospital doctor (hospitalist or ICU)</option>
+            <option value="surgeon">Surgeon</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Did you sign a form agreeing to out-of-network charges?
+          <select name="signed_waiver">
+            <option value="unknown">Not sure</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </label>
+        <label>What your insurer's EOB says you owe
+          <input name="eob" inputmode="decimal" placeholder="$0.00" autocomplete="off">
+        </label>
+        <label>Admitted
+          <input type="date" name="admitted">
+        </label>
+        <label>Discharged
+          <input type="date" name="discharged">
+        </label>
+        <label class="if-uninsured">Your good faith estimate total
+          <input name="gfe" inputmode="decimal" placeholder="$0.00" autocomplete="off">
+        </label>
+        <label class="if-uninsured">Date on the bill
+          <input type="date" name="bill_date">
+        </label>
+      </div>
+
+      <details class="more">
+        <summary>Can't afford it? See if you may get financial assistance</summary>
+        <div class="qgrid">
+          <label>People in your household
+            <input name="hh_size" type="number" min="1" max="20" inputmode="numeric">
+          </label>
+          <label>Household income per year
+            <input name="hh_income" inputmode="decimal" placeholder="$0" autocomplete="off">
+          </label>
+          <label>State
+            <select name="hh_state"><option value="">Other states</option><option value="AK">Alaska</option><option value="HI">Hawaii</option></select>
+          </label>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary>Fill in the letters for me</summary>
+        <div class="qgrid">
+          <label>Your name <input name="who_name" autocomplete="name" maxlength="80"></label>
+          <label>Hospital or provider <input name="who_provider" maxlength="120"></label>
+          <label>Account number <input name="who_account" maxlength="60"></label>
+        </div>
+        <p class="fine">Used only to fill in the letters on this page. Nothing is saved.</p>
+      </details>
+    </section>
+
+    <div class="go">
+      <button type="submit" id="go">Check this bill</button>
+      <p class="fine">Your bill is read in memory and never stored. This is not legal advice.</p>
+    </div>
+  </form>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="results" id="results" hidden aria-labelledby="r-h">
+    <div class="verdict" id="verdict">
+      <h2 id="r-h"></h2>
+      <p class="verdict-sub"></p>
+    </div>
+
+    <ol class="findings" id="findings"></ol>
+
+    <section class="audit" aria-labelledby="a-h">
+      <h3 id="a-h">The bill, line by line</h3>
+      <p class="fine" id="audit-sub"></p>
+      <div class="audit-sheet" id="audit"></div>
+    </section>
+
+    <section class="rights" id="rights" hidden aria-labelledby="rt-h">
+      <h3 id="rt-h">Your billing protections</h3>
+      <div id="rights-list"></div>
+    </section>
+
+    <section class="aid" id="aid" hidden aria-labelledby="aid-h">
+      <h3 id="aid-h">Financial assistance</h3>
+      <div id="aid-body"></div>
+    </section>
+
+    <section class="letters" aria-labelledby="l-h">
+      <h3 id="l-h">Letters to send</h3>
+      <p class="fine">Check the details, fill in anything in [brackets], then mail or upload it to the billing office. Keep a copy.</p>
+      <div id="letters"></div>
+    </section>
+
+    <details class="read">
+      <summary>What Itemize read from your bill</summary>
+      <pre id="read"></pre>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Itemize re-adds the numbers printed on your bill and applies federal rules (the No Surprises Act and IRS rules for nonprofit hospitals). It can misread a blurry photo, it doesn't know your state's laws, and it is not legal advice. <a href="https://github.com/codeROCK-IZZY/medical-bill-fighter">How it works and how well it does</a>.</p>
+  <p>Help with a surprise bill: No Surprises Help Desk, <a href="tel:18009853059">1-800-985-3059</a>.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "documents": 6,
+  "kind_correct": 6,
+  "amount_due_correct": 6,
+  "line_recall": 0.795,
+  "line_precision": 0.816,
+  "amount_recall": 0.974,
+  "flags_exact": 5,
+  "expected_flags_found": "3/3",
+  "false_alarms": 1
+ },
+ "documents": [
+  {
+   "id": "cms-eob",
+   "source": "pdf-text",
+   "kind": "eob",
+   "kind_ok": true,
+   "you_owe": 35.0,
+   "you_owe_truth": 35.0,
+   "due_ok": true,
+   "flags_truth": [
+    "eob"
+   ],
+   "flags_found": [
+    "eob"
+   ],
+   "flags_ok": true
+  },
+  {
+   "id": "md-eob",
+   "source": "pdf-text",
+   "kind": "eob",
+   "kind_ok": true,
+   "you_owe": 35.0,
+   "you_owe_truth": 35.0,
+   "due_ok": true,
+   "flags_truth": [
+    "eob"
+   ],
+   "flags_found": [
+    "eob"
+   ],
+   "flags_ok": true
+  },
+  {
+   "id": "va-itemizing",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 151.0,
+   "due_truth": 151.0,
+   "due_ok": true,
+   "lines_truth": 5,
+   "lines_found": 5,
+   "lines_matched": 5,
+   "amounts_matched": 5,
+   "missed": [],
+   "extra": [],
+   "flags_truth": [],
+   "flags_found": [],
+   "flags_ok": true
+  },
+  {
+   "id": "ohsu-bill",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 1351.77,
+   "due_truth": 1351.77,
+   "due_ok": true,
+   "lines_truth": 16,
+   "lines_found": 16,
+   "lines_matched": 9,
+   "amounts_matched": 16,
+   "missed": [
+    [
+     "2018-01-29",
+     538.0
+    ],
+    [
+     "2018-01-29",
+     123.0
+    ],
+    [
+     "2018-01-29",
+     448.0
+    ],
+    [
+     "2018-01-29",
+     1943.0
+    ],
+    [
+     "2018-01-29",
+     308.03
+    ],
+    [
+     "2018-01-29",
+     72.99
+    ],
+    [
+     "2018-01-29",
+     2256.0
+    ]
+   ],
+   "extra": [
+    [
+     "2018-01-30",
+     538.0
+    ],
+    [
+     "2018-01-30",
+     123.0
+    ],
+    [
+     "2018-01-30",
+     448.0
+    ],
+    [
+     "2018-01-30",
+     1943.0
+    ],
+    [
+     "2018-01-30",
+     308.03
+    ],
+    [
+     "2018-01-30",
+     72.99
+    ],
+    [
+     "2018-01-30",
+     2256.0
+    ]
+   ],
+   "flags_truth": [],
+   "flags_found": [],
+   "flags_ok": true
+  },
+  {
+   "id": "trinity",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 265.0,
+   "due_truth": 265.0,
+   "due_ok": true,
+   "lines_truth": 4,
+   "lines_found": 3,
+   "lines_matched": 3,
+   "amounts_matched": 3,
+   "missed": [
+    [
+     "2015-04-13",
+     33.0
+    ]
+   ],
+   "extra": [],
+   "flags_truth": [],
+   "flags_found": [
+    "balance_math"
+   ],
+   "flags_ok": false
+  },
+  {
+   "id": "cc-sample",
+   "source": "pdf-text",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 590.0,
+   "due_truth": 590.0,
+   "due_ok": true,
+   "lines_truth": 14,
+   "lines_found": 14,
+   "lines_matched": 14,
+   "amounts_matched": 14,
+   "missed": [],
+   "extra": [],
+   "flags_truth": [
+    "possible_duplicate"
+   ],
+   "flags_found": [
+    "possible_duplicate"
+   ],
+   "flags_ok": true
+  }
+ ]
+}
