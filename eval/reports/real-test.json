@@ -1,0 +1,295 @@
+{
+ "summary": {
+  "documents": 8,
+  "kind_correct": 8,
+  "amount_due_correct": 8,
+  "line_recall": 0.717,
+  "line_precision": 0.717,
+  "amount_recall": 0.957,
+  "flags_exact": 4,
+  "expected_flags_found": "3/4",
+  "false_alarms": 6
+ },
+ "documents": [
+  {
+   "id": "brown",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 267.7,
+   "due_truth": 267.7,
+   "due_ok": true,
+   "lines_truth": 7,
+   "lines_found": 6,
+   "lines_matched": 6,
+   "amounts_matched": 6,
+   "missed": [
+    [
+     "2025-09-01",
+     662.13
+    ]
+   ],
+   "extra": [],
+   "flags_truth": [
+    "total_mismatch",
+    "unapplied_payment"
+   ],
+   "flags_found": [
+    "total_mismatch"
+   ],
+   "flags_ok": false
+  },
+  {
+   "id": "ucsf",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 254.79,
+   "due_truth": 254.79,
+   "due_ok": true,
+   "lines_truth": 3,
+   "lines_found": 3,
+   "lines_matched": 1,
+   "amounts_matched": 3,
+   "missed": [
+    [
+     "2024-08-16",
+     1760.0
+    ],
+    [
+     "2024-08-16",
+     234.0
+    ]
+   ],
+   "extra": [
+    [
+     "2024-09-25",
+     1760.0
+    ],
+    [
+     "2024-09-25",
+     234.0
+    ]
+   ],
+   "flags_truth": [],
+   "flags_found": [
+    "total_mismatch"
+   ],
+   "flags_ok": false
+  },
+  {
+   "id": "scripps",
+   "source": "pdf-text",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 25.0,
+   "due_truth": 25.0,
+   "due_ok": true,
+   "lines_truth": 0,
+   "lines_found": 0,
+   "lines_matched": 0,
+   "amounts_matched": 0,
+   "missed": [],
+   "extra": [],
+   "flags_truth": [
+    "ask_itemized"
+   ],
+   "flags_found": [
+    "ask_itemized"
+   ],
+   "flags_ok": true
+  },
+  {
+   "id": "medstar",
+   "source": "pdf-text",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 257.45,
+   "due_truth": 257.45,
+   "due_ok": true,
+   "lines_truth": 9,
+   "lines_found": 10,
+   "lines_matched": 9,
+   "amounts_matched": 9,
+   "missed": [],
+   "extra": [
+    [
+     "2025-03-07",
+     403.0
+    ]
+   ],
+   "flags_truth": [],
+   "flags_found": [
+    "balance_math",
+    "possible_duplicate",
+    "total_mismatch"
+   ],
+   "flags_ok": false
+  },
+  {
+   "id": "emory",
+   "source": "pdf-text",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 500.0,
+   "due_truth": 500.0,
+   "due_ok": true,
+   "lines_truth": 3,
+   "lines_found": 4,
+   "lines_matched": 3,
+   "amounts_matched": 3,
+   "missed": [],
+   "extra": [
+    [
+     null,
+     500.0
+    ]
+   ],
+   "flags_truth": [],
+   "flags_found": [],
+   "flags_ok": true
+  },
+  {
+   "id": "cc-new",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 249.64,
+   "due_truth": 249.64,
+   "due_ok": true,
+   "lines_truth": 7,
+   "lines_found": 6,
+   "lines_matched": 6,
+   "amounts_matched": 6,
+   "missed": [
+    [
+     "2021-09-01",
+     452.0
+    ]
+   ],
+   "extra": [],
+   "flags_truth": [],
+   "flags_found": [
+    "balance_math",
+    "total_mismatch"
+   ],
+   "flags_ok": false
+  },
+  {
+   "id": "cc-general",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 325.0,
+   "due_truth": 325.0,
+   "due_ok": true,
+   "lines_truth": 7,
+   "lines_found": 7,
+   "lines_matched": 0,
+   "amounts_matched": 7,
+   "missed": [
+    [
+     "2025-10-22",
+     1910.0
+    ],
+    [
+     "2025-10-22",
+     239.0
+    ],
+    [
+     "2025-10-22",
+     1619.0
+    ],
+    [
+     "2025-10-22",
+     71.1
+    ],
+    [
+     "2025-10-22",
+     11068.0
+    ],
+    [
+     "2025-10-22",
+     212.7
+    ],
+    [
+     "2025-10-22",
+     2562.0
+    ]
+   ],
+   "extra": [
+    [
+     "2026-04-06",
+     1910.0
+    ],
+    [
+     "2026-04-06",
+     239.0
+    ],
+    [
+     "2026-04-06",
+     1619.0
+    ],
+    [
+     "2026-04-06",
+     71.1
+    ],
+    [
+     "2026-04-06",
+     11068.0
+    ],
+    [
+     "2026-04-06",
+     212.7
+    ],
+    [
+     "2026-04-06",
+     2562.0
+    ]
+   ],
+   "flags_truth": [
+    "insurance_pending"
+   ],
+   "flags_found": [
+    "insurance_pending"
+   ],
+   "flags_ok": true
+  },
+  {
+   "id": "uiowa",
+   "source": "ocr",
+   "kind": "statement",
+   "kind_ok": true,
+   "due": 810.01,
+   "due_truth": 810.01,
+   "due_ok": true,
+   "lines_truth": 10,
+   "lines_found": 10,
+   "lines_matched": 8,
+   "amounts_matched": 10,
+   "missed": [
+    [
+     "2015-12-07",
+     6116.86
+    ],
+    [
+     "2015-12-07",
+     493.0
+    ]
+   ],
+   "extra": [
+    [
+     null,
+     6116.86
+    ],
+    [
+     null,
+     493.0
+    ]
+   ],
+   "flags_truth": [],
+   "flags_found": [],
+   "flags_ok": true
+  }
+ ]
+}

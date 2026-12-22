@@ -159,8 +159,16 @@ function show(d) {
     head = "This is an Explanation of Benefits, not a bill.";
     sub = bill.eob_you_owe != null ? `It says you owe ${money(bill.eob_you_owe)}. Keep it to check the bill against.` : "Keep it to check the bill against.";
   } else if (problems.length) {
-    head = `${problems.length} likely ${problems.length === 1 ? "error" : "errors"}` + (d.at_stake ? `, up to ${money(d.at_stake)}` : "");
-    sub = "Don't pay the disputed part yet. Send the letter below and ask for a corrected bill.";
+    const n = `${problems.length} likely ${problems.length === 1 ? "error" : "errors"}`;
+    const due = bill.amount_due;
+    if (d.at_stake && due != null && d.at_stake > due) {
+      // the disputed charges are bigger than the patient's share: most of them were billed to the insurer
+      head = `${n} in ${money(d.at_stake)} of charges`;
+      sub = "Wrong charges change what you and your insurer owe. Don't pay yet: send the letter below and ask for a corrected bill.";
+    } else {
+      head = n + (d.at_stake ? `, up to ${money(d.at_stake)}` : "");
+      sub = "Don't pay the disputed part yet. Send the letter below and ask for a corrected bill.";
+    }
   } else if (checks.length) {
     head = `${checks.length} ${checks.length === 1 ? "thing" : "things"} to ask about before you pay`;
     sub = "Nothing is clearly wrong, but these are worth a phone call or a letter.";
@@ -178,6 +186,10 @@ function show(d) {
     const kind = { problem: "Likely error", check: "Ask about this", info: "Good to know" }[f.severity];
     const li = el("li", { class: `finding ${f.severity}` }, el("p", { class: "kind", text: kind }), el("h4", { text: f.title }), el("p", { text: f.detail }));
     if (f.evidence && f.evidence.length) li.append(el("p", { class: "evidence", text: f.evidence.join("\n") }));
+    if (f.code === "total_mismatch" || f.code === "balance_math") {
+      // measured on hospitals' own sample bills: these two checks depend on reading the columns right
+      li.append(el("p", { class: "caveat", text: "This check depends on reading the bill's columns correctly. On hospitals' sample bills it misfired on 3 of 5 correct bills. Compare the lines below with your paper bill before you dispute it." }));
+    }
     fl.append(li);
   }
 

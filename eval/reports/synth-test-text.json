@@ -1,0 +1,264 @@
+{
+ "split": "test",
+ "path": "text",
+ "seconds": 7.0,
+ "overall": {
+  "statements": 160,
+  "amount_due_correct": 1.0,
+  "line_recall": 1.0,
+  "line_precision": 1.0,
+  "amount_recall": 1.0,
+  "problems_caught": {
+   "balance_math": "14/16",
+   "date_outside_stay": "12/12",
+   "duplicate": "16/16",
+   "insurance_pending": "12/12",
+   "summary_only": "12/12",
+   "total_mismatch": "16/16",
+   "unapplied_payment": "12/12"
+  },
+  "problems_caught_total": "94/96",
+  "clean_with_false_alarm": "2/64",
+  "false_alarms_all_statements": 8
+ },
+ "by_layout": {
+  "E": {
+   "statements": 40,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "2/4",
+    "date_outside_stay": "3/3",
+    "duplicate": "4/4",
+    "insurance_pending": "3/3",
+    "summary_only": "3/3",
+    "total_mismatch": "4/4",
+    "unapplied_payment": "3/3"
+   },
+   "problems_caught_total": "22/24",
+   "clean_with_false_alarm": "0/16",
+   "false_alarms_all_statements": 0
+  },
+  "F": {
+   "statements": 40,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "4/4",
+    "date_outside_stay": "3/3",
+    "duplicate": "4/4",
+    "insurance_pending": "3/3",
+    "summary_only": "3/3",
+    "total_mismatch": "4/4",
+    "unapplied_payment": "3/3"
+   },
+   "problems_caught_total": "24/24",
+   "clean_with_false_alarm": "0/16",
+   "false_alarms_all_statements": 0
+  },
+  "G": {
+   "statements": 40,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "4/4",
+    "date_outside_stay": "3/3",
+    "duplicate": "4/4",
+    "insurance_pending": "3/3",
+    "summary_only": "3/3",
+    "total_mismatch": "4/4",
+    "unapplied_payment": "3/3"
+   },
+   "problems_caught_total": "24/24",
+   "clean_with_false_alarm": "2/16",
+   "false_alarms_all_statements": 8
+  },
+  "H": {
+   "statements": 40,
+   "amount_due_correct": 1.0,
+   "line_recall": 1.0,
+   "line_precision": 1.0,
+   "amount_recall": 1.0,
+   "problems_caught": {
+    "balance_math": "4/4",
+    "date_outside_stay": "3/3",
+    "duplicate": "4/4",
+    "insurance_pending": "3/3",
+    "summary_only": "3/3",
+    "total_mismatch": "4/4",
+    "unapplied_payment": "3/3"
+   },
+   "problems_caught_total": "24/24",
+   "clean_with_false_alarm": "0/16",
+   "false_alarms_all_statements": 0
+  }
+ },
+ "misses": [
+  {
+   "id": "test-E-007",
+   "layout": "E",
+   "problem": "balance_math",
+   "expected": [
+    "balance_math"
+   ],
+   "found": [],
+   "due_ok": true,
+   "due": 375.89,
+   "due_truth": 375.89,
+   "lines_matched": 8,
+   "lines_found": 8,
+   "lines_truth": 8,
+   "amounts_matched": 8
+  },
+  {
+   "id": "test-E-030",
+   "layout": "E",
+   "problem": "balance_math",
+   "expected": [
+    "balance_math"
+   ],
+   "found": [],
+   "due_ok": true,
+   "due": 429.12,
+   "due_truth": 429.12,
+   "lines_matched": 12,
+   "lines_found": 12,
+   "lines_truth": 12,
+   "amounts_matched": 12
+  },
+  {
+   "id": "test-G-000",
+   "layout": "G",
+   "problem": "unapplied_payment",
+   "expected": [
+    "unapplied_payment"
+   ],
+   "found": [
+    "total_mismatch",
+    "unapplied_payment"
+   ],
+   "due_ok": true,
+   "due": 510.74,
+   "due_truth": 510.74,
+   "lines_matched": 12,
+   "lines_found": 12,
+   "lines_truth": 12,
+   "amounts_matched": 12
+  },
+  {
+   "id": "test-G-001",
+   "layout": "G",
+   "problem": "unapplied_payment",
+   "expected": [
+    "unapplied_payment"
+   ],
+   "found": [
+    "total_mismatch",
+    "unapplied_payment"
+   ],
+   "due_ok": true,
+   "due": 359.76,
+   "due_truth": 359.76,
+   "lines_matched": 11,
+   "lines_found": 11,
+   "lines_truth": 11,
+   "amounts_matched": 11
+  },
+  {
+   "id": "test-G-019",
+   "layout": "G",
+   "problem": "duplicate",
+   "expected": [
+    "possible_duplicate"
+   ],
+   "found": [
+    "possible_duplicate",
+    "total_mismatch"
+   ],
+   "due_ok": true,
+   "due": 11537.15,
+   "due_truth": 11537.15,
+   "lines_matched": 6,
+   "lines_found": 6,
+   "lines_truth": 6,
+   "amounts_matched": 6
+  },
+  {
+   "id": "test-G-027",
+   "layout": "G",
+   "problem": "insurance_pending",
+   "expected": [
+    "insurance_pending"
+   ],
+   "found": [
+    "balance_math",
+    "insurance_pending",
+    "total_mismatch"
+   ],
+   "due_ok": true,
+   "due": 348.69,
+   "due_truth": 348.69,
+   "lines_matched": 4,
+   "lines_found": 4,
+   "lines_truth": 4,
+   "amounts_matched": 4
+  },
+  {
+   "id": "test-G-034",
+   "layout": "G",
+   "problem": null,
+   "expected": [],
+   "found": [
+    "total_mismatch"
+   ],
+   "due_ok": true,
+   "due": 59.51,
+   "due_truth": 59.51,
+   "lines_matched": 8,
+   "lines_found": 8,
+   "lines_truth": 8,
+   "amounts_matched": 8
+  },
+  {
+   "id": "test-G-037",
+   "layout": "G",
+   "problem": null,
+   "expected": [],
+   "found": [
+    "total_mismatch"
+   ],
+   "due_ok": true,
+   "due": 112.06,
+   "due_truth": 112.06,
+   "lines_matched": 10,
+   "lines_found": 10,
+   "lines_truth": 10,
+   "amounts_matched": 10
+  },
+  {
+   "id": "test-G-039",
+   "layout": "G",
+   "problem": "duplicate",
+   "expected": [
+    "possible_duplicate"
+   ],
+   "found": [
+    "possible_duplicate",
+    "total_mismatch"
+   ],
+   "due_ok": true,
+   "due": 6218.59,
+   "due_truth": 6218.59,
+   "lines_matched": 9,
+   "lines_found": 9,
+   "lines_truth": 9,
+   "amounts_matched": 9
+  }
+ ]
+}

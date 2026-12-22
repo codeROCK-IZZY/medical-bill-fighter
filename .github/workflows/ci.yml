@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest
+
+  benchmark:
+    name: Regression gates (dev sets only)
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      # The held-out synthetic layouts and the real test bills are never run in CI.
+      - name: Synthetic dev statements (pasted-text path)
+        run: |
+          python eval/synth.py --split dev --no-images
+          python eval/run_synth.py --split dev --path text
+          python - <<'PY'
+          import json
+          o = json.load(open("eval/reports/synth-dev-text.json"))["overall"]
+          assert o["amount_due_correct"] == 1.0, o
+          assert o["problems_caught_total"] == "36/36", o
+          assert o["false_alarms_all_statements"] == 0, o
+          print("synthetic dev gate passed")
+          PY
+      - name: CMS worked examples
+        run: |
+          python eval/run_rights.py
+          python -c "import json; d = json.load(open('eval/reports/rights.json')); assert d['correct'] == 12, d['correct']; print('rights gate passed')"
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the full history
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --verbose .

@@ -141,6 +141,7 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .finding.info { border-left-color: var(--rule); }
 .finding h4 { margin: 0 0 0.3rem; font-size: 1.0625rem; }
 .finding p { margin: 0; }
+.finding .caveat { margin-top: 0.55rem; font-size: 0.875rem; color: var(--muted); font-style: italic; }
 .finding .kind { color: var(--muted); font-size: 0.8125rem; font-weight: 600; margin: 0 0 0.15rem; }
 .finding.problem .kind { color: var(--pencil); }
 .evidence { margin: 0.6rem 0 0; padding: 0.5rem 0.75rem; background: #f6f8fb; border-radius: 3px; font-size: 0.875rem; white-space: pre-wrap; }
