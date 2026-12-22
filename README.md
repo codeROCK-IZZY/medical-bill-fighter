@@ -137,7 +137,7 @@ Bills are read in memory and never stored. The API takes JSON (text or a base64 
 |---|---|
 | `910079e` | Evaluation frozen first: the real sample bills' answers, the synthetic generator with its answer hashes, and the CMS cases. |
 | `0319934` | Reader, parser, checks, rights, letters and web page, frozen before the held-out runs. Dev results were 60/60 on synthetic dev (text and OCR) and 6/6 amounts due on real dev. |
-| TODO_COMMIT | The held-out runs, scored once, plus the web page changes made after them. |
+| `6d37ff2` | The held-out runs, scored once, plus the web page changes made after them. |
 
 Changes made after looking at the dev sample bills:
 - pages where the statement is printed at an angle are read with OCR
